@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    turbopackPluginRuntimeStrategy:
+      process.platform === "win32" ? "forceWorkerThreads" : "childProcesses",
+  },
   turbopack: {
     rules: {
       "*.css": {
