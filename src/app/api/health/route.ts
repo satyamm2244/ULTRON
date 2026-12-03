@@ -1,0 +1,11 @@
+import { NextResponse } from "next/server";
+import { isGoogleOAuthConfigured } from "@/lib/google-auth";
+
+export async function GET() {
+  return NextResponse.json({
+    geminiConfigured: Boolean(process.env.GEMINI_API_KEY?.trim()),
+    elevenLabsConfigured: Boolean(process.env.ELEVENLABS_API_KEY?.trim()),
+    elevenLabsVoiceConfigured: Boolean(process.env.ELEVENLABS_VOICE_ID?.trim()),
+    googleOAuthConfigured: isGoogleOAuthConfigured(),
+  });
+}
